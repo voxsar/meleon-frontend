@@ -46,7 +46,17 @@
             </span>
           </button>
           <button>
+
             <i data-feather="user"></i>
+          </button>
+          <router-link to="/cart" class="ml-3 p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 relative">
+            <i data-feather="shopping-cart"></i>
+            <span v-if="cartItemCount > 0" class="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ cartItemCount }}</span>
+          </router-link>
+        </div>
+        <div class="-mr-2 flex items-center sm:hidden">
+          <button type="button" @click="toggleMobileMenu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+            <i data-feather="menu"></i>
           </button>
         </div>
       </div>
@@ -77,58 +87,55 @@
           active-class="border-blue-500 text-blue-500"
           @click="toggleMobileMenu"
         >About</router-link>
+
+    </div>
+    <div v-if="mobileMenuOpen" class="sm:hidden">
+      <div class="pt-2 pb-3 space-y-1">
+        <router-link @click="closeMobileMenu" to="/" class="block pl-3 pr-4 py-2 border-l-4 border-blue-500 text-base font-medium text-blue-700">Home</router-link>
+        <router-link @click="closeMobileMenu" to="/shop" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Shop</router-link>
+        <router-link @click="closeMobileMenu" to="/collections" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Collections</router-link>
+        <router-link @click="closeMobileMenu" to="/about" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">About</router-link>
+
       </div>
-    </nav>
+    </div>
+  </nav>
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'AppHeader',
   setup() {
     const cartStore = useCartStore()
-    const showLanguage = ref(false)
-    const showCurrency = ref(false)
-    const showAccount = ref(false)
+    const mobileMenuOpen = ref(false)
+
+    const toggleMobileMenu = () => {
+      mobileMenuOpen.value = !mobileMenuOpen.value
+    }
+
+    const closeMobileMenu = () => {
+      mobileMenuOpen.value = false
+    }
+
+    const cartItemCount = computed(() => cartStore.items.length)
+
+    onMounted(() => {
+      if (window.feather) {
+        window.feather.replace()
+      }
+    })
 
     return {
-      cartStore,
-      showLanguage,
-      showCurrency,
-      showAccount
+      mobileMenuOpen,
+      toggleMobileMenu,
+      closeMobileMenu,
+      cartItemCount
     }
   }
 }
 </script>
 
 <style scoped>
-.cart-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: #333;
-  text-decoration: none;
-}
-
-.cart-count {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: #ff6b6b;
-  color: white;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.cart-text {
-  margin-left: 8px;
-}
 </style>
