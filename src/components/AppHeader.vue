@@ -1,98 +1,86 @@
 <template>
-
-    <!-- Header Navigation -->
-    
-    <!-- Navigation -->
-    <nav class="bg-aubergine text-parchment py-4 px-6 shadow-lg sticky top-0 z-50">
-      <div class="container mx-auto flex justify-between items-center">
-        <div class="flex items-center space-x-4">
-          <button @click="toggleMobileMenu" class="md:hidden">
-            <i data-feather="menu"></i>
-          </button>
-          <a href="#" class="text-2xl font-bold">MELEON</a>
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <router-link to="/" class="flex-shrink-0 flex items-center">
+            <span class="text-xl font-bold text-blue-800">MELEON</span>
+          </router-link>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <router-link to="/" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Home</router-link>
+            <router-link to="/shop" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Shop</router-link>
+            <router-link to="/collections" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Collections</router-link>
+            <router-link to="/about" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">About</router-link>
+          </div>
         </div>
-        
-        <div class="hidden md:flex space-x-8">
-          <a href="#" class="hover:text-casablanca transition">Shop</a>
-          <a href="#" class="hover:text-casablanca transition">Collections</a>
-          <a href="#" class="hover:text-casablanca transition">About</a>
-          <a href="#" class="hover:text-casablanca transition">Contact</a>
-        </div>
-        
-        <div class="flex items-center space-x-6">
-          <button class="relative">
-            <i data-feather="search"></i>
-          </button>
-          <button class="relative" @click="toggleCart">
-            <i data-feather="shopping-cag"></i>
-            <span v-if="cartItems.length > 0" class="absolute -top-2 -right-2 bg-jaffa text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-              {{ cartItems.length }}
-            </span>
-          </button>
-          <button>
+        <div class="hidden sm:ml-6 sm:flex sm:items-center">
+          <div class="relative mx-4">
+            <input type="text" class="border border-gray-300 rounded-md py-1 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Search..." />
+            <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500">
+              <i data-feather="search"></i>
+            </button>
+          </div>
+          <button class="p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
             <i data-feather="user"></i>
           </button>
+          <router-link to="/cart" class="ml-3 p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 relative">
+            <i data-feather="shopping-cart"></i>
+            <span v-if="cartItemCount > 0" class="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ cartItemCount }}</span>
+          </router-link>
+        </div>
+        <div class="-mr-2 flex items-center sm:hidden">
+          <button type="button" @click="toggleMobileMenu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+            <i data-feather="menu"></i>
+          </button>
         </div>
       </div>
-      
-      <!-- Mobile Menu -->
-      <div v-if="mobileMenuOpen" class="md:hidden bg-burnt-umber py-4 px-6">
-        <a href="#" class="block py-2 hover:text-casablanca transition">Shop</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">Collections</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">About</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">Contact</a>
+    </div>
+    <div v-if="mobileMenuOpen" class="sm:hidden">
+      <div class="pt-2 pb-3 space-y-1">
+        <router-link @click="closeMobileMenu" to="/" class="block pl-3 pr-4 py-2 border-l-4 border-blue-500 text-base font-medium text-blue-700">Home</router-link>
+        <router-link @click="closeMobileMenu" to="/shop" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Shop</router-link>
+        <router-link @click="closeMobileMenu" to="/collections" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Collections</router-link>
+        <router-link @click="closeMobileMenu" to="/about" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">About</router-link>
       </div>
-    </nav>
+    </div>
+  </nav>
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'AppHeader',
   setup() {
     const cartStore = useCartStore()
-    const showLanguage = ref(false)
-    const showCurrency = ref(false)
-    const showAccount = ref(false)
+    const mobileMenuOpen = ref(false)
+
+    const toggleMobileMenu = () => {
+      mobileMenuOpen.value = !mobileMenuOpen.value
+    }
+
+    const closeMobileMenu = () => {
+      mobileMenuOpen.value = false
+    }
+
+    const cartItemCount = computed(() => cartStore.items.length)
+
+    onMounted(() => {
+      if (window.feather) {
+        window.feather.replace()
+      }
+    })
 
     return {
-      cartStore,
-      showLanguage,
-      showCurrency,
-      showAccount
+      mobileMenuOpen,
+      toggleMobileMenu,
+      closeMobileMenu,
+      cartItemCount
     }
   }
 }
 </script>
 
 <style scoped>
-.cart-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: #333;
-  text-decoration: none;
-}
-
-.cart-count {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: #ff6b6b;
-  color: white;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.cart-text {
-  margin-left: 8px;
-}
 </style>
