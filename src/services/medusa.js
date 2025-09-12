@@ -34,6 +34,16 @@ export const medusaService = {
     }
   },
 
+  createProduct: async (data) => {
+    try {
+      const response = await medusa.product.create(data)
+      return response.product
+    } catch (error) {
+      console.error('Error creating product:', error)
+      return null
+    }
+  },
+
   // Collections
   getCollections: async () => {
     try {

@@ -3,6 +3,7 @@ import Home from '@/views/Home.vue'
 import Shop from '@/views/Shop.vue'
 import Collections from '@/views/Collections.vue'
 import ProductDetail from '@/views/ProductDetail.vue'
+import NewProduct from '@/views/NewProduct.vue'
 import Cart from '@/views/Cart.vue'
 import Checkout from '@/views/Checkout.vue'
 import ThankYou from '@/views/ThankYou.vue'
@@ -28,6 +29,11 @@ const routes = [
     name: 'CollectionDetail',
     component: Collections,
     props: true
+  },
+  {
+    path: '/product/new',
+    name: 'NewProduct',
+    component: NewProduct
   },
   {
     path: '/product/:handle',
