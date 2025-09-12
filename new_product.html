@@ -621,8 +621,12 @@
         };
         
         const proceedToCheckout = () => {
-          alert('Proceeding to checkout with ' + cartItems.value.length + ' items');
-          // In a real app, this would redirect to the checkout page
+          cartOpen.value = false;
+          if (window?.router?.push) {
+            window.router.push('/checkout');
+          } else {
+            window.location.href = '/checkout';
+          }
         };
         
         // Initialize
