@@ -1,9 +1,7 @@
 <template>
-  <div id="sns_wrapper">
     <AppHeader />
     <router-view />
     <AppFooter />
-  </div>
 </template>
 
 <script>

@@ -115,7 +115,7 @@
         </div>
       </div>
     </div>
-  </div>
+
 </template>
 
 <script>
@@ -127,7 +127,6 @@ import { medusaService } from '@/services/medusa'
 export default {
   name: 'Home',
   components: {
-    DefaultLayout,
     ProductCard,
     ProductCarousel
   },

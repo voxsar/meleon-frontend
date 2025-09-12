@@ -58,129 +58,128 @@
                 </div>
               </div>
             </div>
-          </div>
+        </div>
 
-          <!-- Main Content -->
-          <div id="sns_main" class="col-md-9 col-main">
-            <div id="sns_mainmidle">
-              <!-- Toolbar -->
-              <div class="toolbar">
-                <div class="row">
+        <!-- Main Content -->
+        <div id="sns_main" class="col-md-9 col-main">
+          <div id="sns_mainmidle">
+            <!-- Toolbar -->
+            <div class="toolbar">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="view-mode">
+                    <button 
+                      @click="viewMode = 'grid'" 
+                      :class="{ active: viewMode === 'grid' }"
+                      class="btn btn-sm"
+                    >
+                      <i class="fa fa-th"></i> Grid
+                    </button>
+                    <button 
+                      @click="viewMode = 'list'" 
+                      :class="{ active: viewMode === 'list' }"
+                      class="btn btn-sm"
+                    >
+                      <i class="fa fa-list"></i> List
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-6 text-right">
+                  <div class="sort-by">
+                    <label>Sort by:</label>
+                    <select v-model="sortBy" @change="sortProducts" class="form-select">
+                      <option value="title">Name</option>
+                      <option value="price">Price</option>
+                      <option value="created_at">Newest</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div v-if="loading" class="text-center py-5">
+              <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+              <p>Loading products...</p>
+            </div>
+
+            <div v-else-if="filteredProducts.length > 0">
+              <!-- Grid View -->
+              <div v-if="viewMode === 'grid'" class="products-grid row style_grid">
+                <ProductCard 
+                  v-for="product in paginatedProducts" 
+                  :key="product.id" 
+                  :product="product" 
+                />
+              </div>
+
+              <!-- List View -->
+              <div v-else class="products-list">
+                <div 
+                  v-for="product in paginatedProducts" 
+                  :key="product.id"
+                  class="row mb-4 product-item-list"
+                >
+                  <div class="col-md-3">
+                    <router-link :to="`/product/${product.handle}`">
+                      <img 
+                        :src="product.thumbnail || '/images/products/placeholder.jpg'" 
+                        :alt="product.title"
+                        class="img-fluid"
+                      >
+                    </router-link>
+                  </div>
                   <div class="col-md-6">
-                    <div class="view-mode">
-                      <button 
-                        @click="viewMode = 'grid'" 
-                        :class="{ active: viewMode === 'grid' }"
-                        class="btn btn-sm"
-                      >
-                        <i class="fa fa-th"></i> Grid
-                      </button>
-                      <button 
-                        @click="viewMode = 'list'" 
-                        :class="{ active: viewMode === 'list' }"
-                        class="btn btn-sm"
-                      >
-                        <i class="fa fa-list"></i> List
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-md-6 text-right">
-                    <div class="sort-by">
-                      <label>Sort by:</label>
-                      <select v-model="sortBy" @change="sortProducts" class="form-select">
-                        <option value="title">Name</option>
-                        <option value="price">Price</option>
-                        <option value="created_at">Newest</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Products Grid -->
-              <div v-if="loading" class="text-center py-5">
-                <div class="spinner-border" role="status">
-                  <span class="sr-only">Loading...</span>
-                </div>
-                <p>Loading products...</p>
-              </div>
-
-              <div v-else-if="filteredProducts.length > 0">
-                <!-- Grid View -->
-                <div v-if="viewMode === 'grid'" class="products-grid row style_grid">
-                  <ProductCard 
-                    v-for="product in paginatedProducts" 
-                    :key="product.id" 
-                    :product="product" 
-                  />
-                </div>
-
-                <!-- List View -->
-                <div v-else class="products-list">
-                  <div 
-                    v-for="product in paginatedProducts" 
-                    :key="product.id"
-                    class="product-item-list row mb-3 p-3 border rounded"
-                  >
-                    <div class="col-md-3">
+                    <h5>
                       <router-link :to="`/product/${product.handle}`">
-                        <img 
-                          :src="product.thumbnail || '/images/products/placeholder.jpg'" 
-                          :alt="product.title"
-                          class="img-fluid"
-                        >
+                        {{ product.title }}
                       </router-link>
+                    </h5>
+                    <p class="product-description">{{ product.description || 'No description available' }}</p>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <div class="price mb-2">
+                      <span class="price1">${{ getProductPrice(product) }}</span>
                     </div>
-                    <div class="col-md-6">
-                      <h5>
-                        <router-link :to="`/product/${product.handle}`">
-                          {{ product.title }}
-                        </router-link>
-                      </h5>
-                      <p class="product-description">{{ product.description || 'No description available' }}</p>
-                    </div>
-                    <div class="col-md-3 text-right">
-                      <div class="price mb-2">
-                        <span class="price1">${{ getProductPrice(product) }}</span>
-                      </div>
-                      <button 
-                        class="btn btn-primary btn-sm"
-                        @click="addToCart(product)"
-                        :disabled="!product.variants || product.variants.length === 0"
-                      >
-                        <i class="fa fa-shopping-cart"></i> Add to Cart
-                      </button>
-                    </div>
+                    <button 
+                      class="btn btn-primary btn-sm"
+                      @click="addToCart(product)"
+                      :disabled="!product.variants || product.variants.length === 0"
+                    >
+                      <i class="fa fa-shopping-cart"></i> Add to Cart
+                    </button>
                   </div>
                 </div>
-
-                <!-- Pagination -->
-                <div class="pagination-wrapper text-center mt-4" v-if="totalPages > 1">
-                  <nav>
-                    <ul class="pagination justify-content-center">
-                      <li class="page-item" :class="{ disabled: currentPage === 1 }">
-                        <a class="page-link" @click="changePage(currentPage - 1)" href="#">Previous</a>
-                      </li>
-                      <li 
-                        class="page-item" 
-                        v-for="page in visiblePages" 
-                        :key="page"
-                        :class="{ active: page === currentPage }"
-                      >
-                        <a class="page-link" @click="changePage(page)" href="#">{{ page }}</a>
-                      </li>
-                      <li class="page-item" :class="{ disabled: currentPage === totalPages }">
-                        <a class="page-link" @click="changePage(currentPage + 1)" href="#">Next</a>
-                      </li>
-                    </ul>
-                  </nav>
-                </div>
               </div>
 
-              <div v-else class="text-center py-5">
-                <p>No products found matching your criteria.</p>
-                <button @click="clearFilters" class="btn btn-secondary">Clear Filters</button>
+              <!-- Pagination -->
+              <div class="pagination-wrapper text-center mt-4" v-if="totalPages > 1">
+                <nav>
+                  <ul class="pagination justify-content-center">
+                    <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                      <a class="page-link" @click="changePage(currentPage - 1)" href="#">Previous</a>
+                    </li>
+                    <li 
+                      class="page-item" 
+                      v-for="page in visiblePages" 
+                      :key="page"
+                      :class="{ active: page === currentPage }"
+                    >
+                      <a class="page-link" @click="changePage(page)" href="#">{{ page }}</a>
+                    </li>
+                    <li class="page-item" :class="{ disabled: currentPage === totalPages }">
+                      <a class="page-link" @click="changePage(currentPage + 1)" href="#">Next</a>
+                    </li>
+                  </ul>
+                </nav>
               </div>
+            </div>
+
+            <div v-else class="text-center py-5">
+              <p>No products found matching your criteria.</p>
+              <button @click="clearFilters" class="btn btn-secondary">Clear Filters</button>
             </div>
           </div>
         </div>
