@@ -34,31 +34,32 @@ async function loadCategories() {
       headers: getDefaultHeaders()
     });
     const data = await res.json();
+
     // Example: render categories in a nav with id 'categories-nav'
     if (data.product_categories && document.getElementById('categories-nav')) {
       document.getElementById('categories-nav').innerHTML = data.product_categories.map(cat => `
         <li><a href="listing-grid.html?category=${cat.id}" data-category="${cat.id}">${cat.name}</a></li>
       `).join('');
     }
-    
+
     // Update main navigation categories
     const mainNav = document.querySelector('.mainnav');
     if (mainNav && data.product_categories) {
-      const categoriesHtml = data.product_categories.slice(0, 6).map(cat => `
-        <li class="level0 nav-category">
+      const homeItem = mainNav.querySelector('.level0.custom-item');
+      const categoriesHtml = data.product_categories.slice(0, 6).map((cat, index) => `
+        <li class="level0 nav-${index + 1} no-group">
           <a class="menu-title-lv0" href="listing-grid.html?category=${cat.id}">
             <span class="title">${cat.name}</span>
           </a>
         </li>
       `).join('');
-      
-      // Insert categories after Home
-      const homeItem = mainNav.querySelector('.level0.custom-item');
-      if (homeItem) {
-        homeItem.insertAdjacentHTML('afterend', categoriesHtml);
-      }
+
+      // Replace existing items with home item + categories
+      mainNav.innerHTML = homeItem ? homeItem.outerHTML + categoriesHtml : categoriesHtml;
     }
-  } catch (e) { console.error('Failed to load categories', e); }
+  } catch (e) {
+    console.error('Failed to load categories', e);
+  }
 }
 
 // Fetch and render products (example: for product grid)
