@@ -25,11 +25,19 @@
     "@medusajs/medusa-js": "^6.1.10",
     "@medusajs/types": "^2.10.1",
     "@vitejs/plugin-vue": "^6.0.1",
+    "aos": "^2.3.4",
     "axios": "^1.11.0",
+    "feather-icons": "^4.29.2",
     "pinia": "^3.0.3",
     "vite": "^6.3.6",
     "vue": "^3.5.20",
     "vue-router": "^4.5.1",
     "vue3-carousel": "^0.16.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13"
   }
 }
