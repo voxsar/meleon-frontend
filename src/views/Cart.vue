@@ -1,10 +1,9 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div class="cart-page">
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div class="cart-page">
               <h2 class="page-title mb-4">Shopping Cart</h2>
 
               <div v-if="cartStore.items.length === 0" class="empty-cart text-center py-5">
@@ -219,19 +218,15 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, computed } from 'vue'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'Cart',
-  components: {
-    DefaultLayout
-  },
   setup() {
     const cartStore = useCartStore()
     const couponCode = ref('')

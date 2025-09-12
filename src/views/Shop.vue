@@ -1,11 +1,10 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <!-- Sidebar -->
-          <div id="sns_left" class="col-md-3 col-main">
-            <div class="wrap-in">
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar -->
+        <div id="sns_left" class="col-md-3 col-main">
+          <div class="wrap-in">
               <!-- Categories Filter -->
               <div class="block block-layered-nav">
                 <div class="block-title">
@@ -187,12 +186,11 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, onMounted, computed } from 'vue'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { medusaService } from '@/services/medusa'
 import { useCartStore } from '@/stores/cart'
@@ -200,7 +198,6 @@ import { useCartStore } from '@/stores/cart'
 export default {
   name: 'Shop',
   components: {
-    DefaultLayout,
     ProductCard
   },
   setup() {

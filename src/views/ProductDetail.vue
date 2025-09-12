@@ -1,15 +1,14 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div v-if="loading" class="text-center py-5">
-              <div class="spinner-border" role="status">
-                <span class="sr-only">Loading...</span>
-              </div>
-              <p>Loading product details...</p>
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div v-if="loading" class="text-center py-5">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
             </div>
+            <p>Loading product details...</p>
+          </div>
 
             <div v-else-if="product" class="product-view sns-product-detail">
               <!-- Breadcrumb -->
@@ -264,13 +263,12 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { medusaService } from '@/services/medusa'
 import { useCartStore } from '@/stores/cart'
@@ -278,7 +276,6 @@ import { useCartStore } from '@/stores/cart'
 export default {
   name: 'ProductDetail',
   components: {
-    DefaultLayout,
     ProductCard
   },
   props: {

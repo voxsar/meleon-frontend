@@ -1,13 +1,21 @@
 <template>
   <div id="sns_wrapper">
-    <!-- App content will be rendered here -->
+    <AppHeader />
     <router-view />
+    <AppFooter />
   </div>
 </template>
 
 <script>
+import AppHeader from '@/components/AppHeader.vue'
+import AppFooter from '@/components/AppFooter.vue'
+
 export default {
-  name: 'App'
+  name: 'App',
+  components: {
+    AppHeader,
+    AppFooter
+  }
 }
 </script>
 
