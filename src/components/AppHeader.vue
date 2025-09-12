@@ -9,14 +9,30 @@
           <button @click="toggleMobileMenu" class="md:hidden">
             <i data-feather="menu"></i>
           </button>
-          <a href="#" class="text-2xl font-bold">MELEON</a>
+          <router-link to="/" class="text-2xl font-bold">MELEON</router-link>
         </div>
-        
+
         <div class="hidden md:flex space-x-8">
-          <a href="#" class="hover:text-casablanca transition">Shop</a>
-          <a href="#" class="hover:text-casablanca transition">Collections</a>
-          <a href="#" class="hover:text-casablanca transition">About</a>
-          <a href="#" class="hover:text-casablanca transition">Contact</a>
+          <router-link
+            to="/"
+            class="hover:text-casablanca transition border-b-2 border-transparent"
+            exact-active-class="border-blue-500 text-blue-500"
+          >Home</router-link>
+          <router-link
+            to="/shop"
+            class="hover:text-casablanca transition border-b-2 border-transparent"
+            active-class="border-blue-500 text-blue-500"
+          >Shop</router-link>
+          <router-link
+            to="/collections"
+            class="hover:text-casablanca transition border-b-2 border-transparent"
+            active-class="border-blue-500 text-blue-500"
+          >Collections</router-link>
+          <router-link
+            to="/about"
+            class="hover:text-casablanca transition border-b-2 border-transparent"
+            active-class="border-blue-500 text-blue-500"
+          >About</router-link>
         </div>
         
         <div class="flex items-center space-x-6">
@@ -37,10 +53,30 @@
       
       <!-- Mobile Menu -->
       <div v-if="mobileMenuOpen" class="md:hidden bg-burnt-umber py-4 px-6">
-        <a href="#" class="block py-2 hover:text-casablanca transition">Shop</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">Collections</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">About</a>
-        <a href="#" class="block py-2 hover:text-casablanca transition">Contact</a>
+        <router-link
+          to="/"
+          class="block py-2 hover:text-casablanca transition border-b-2 border-transparent"
+          exact-active-class="border-blue-500 text-blue-500"
+          @click="toggleMobileMenu"
+        >Home</router-link>
+        <router-link
+          to="/shop"
+          class="block py-2 hover:text-casablanca transition border-b-2 border-transparent"
+          active-class="border-blue-500 text-blue-500"
+          @click="toggleMobileMenu"
+        >Shop</router-link>
+        <router-link
+          to="/collections"
+          class="block py-2 hover:text-casablanca transition border-b-2 border-transparent"
+          active-class="border-blue-500 text-blue-500"
+          @click="toggleMobileMenu"
+        >Collections</router-link>
+        <router-link
+          to="/about"
+          class="block py-2 hover:text-casablanca transition border-b-2 border-transparent"
+          active-class="border-blue-500 text-blue-500"
+          @click="toggleMobileMenu"
+        >About</router-link>
       </div>
     </nav>
 </template>
