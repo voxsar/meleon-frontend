@@ -6,6 +6,7 @@ import ProductDetail from '@/views/ProductDetail.vue'
 import Cart from '@/views/Cart.vue'
 import Checkout from '@/views/Checkout.vue'
 import ThankYou from '@/views/ThankYou.vue'
+import About from '@/views/About.vue'
 
 const routes = [
   {
@@ -44,6 +45,11 @@ const routes = [
     path: '/checkout',
     name: 'Checkout',
     component: Checkout
+  },
+  {
+    path: '/about',
+    name: 'About',
+    component: About
   },
   {
     path: '/thank-you',
