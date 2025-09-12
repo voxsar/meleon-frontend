@@ -12,7 +12,6 @@
           extend: {
             colors: {
               casablanca: '#fbbe46',
-              jaffa: '#f18e37',
               'burnt-umber': '#8a2830',
               aubergine: '#380917',
               jaffa: '#ee6d3f',
@@ -74,7 +73,7 @@
             <i data-feather="search"></i>
           </button>
           <button class="relative" @click="toggleCart">
-            <i data-feather="shopping-cag"></i>
+            <i data-feather="shopping-cart"></i>
             <span v-if="cartItems.length > 0" class="absolute -top-2 -right-2 bg-jaffa text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
               {{ cartItems.length }}
             </span>
