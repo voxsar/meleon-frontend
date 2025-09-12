@@ -379,9 +379,12 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import feather from 'feather-icons'
+
+const router = useRouter()
 
 const mobileMenuOpen = ref(false)
 const cartOpen = ref(false)
@@ -518,7 +521,8 @@ const updateQuantity = (item, change) => {
 }
 
 const proceedToCheckout = () => {
-  alert('Proceeding to checkout with ' + cartItems.value.length + ' items')
+  cartOpen.value = false
+  router.push('/checkout')
 }
 
 // Initialize default selections
