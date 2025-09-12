@@ -7,10 +7,42 @@
             <span class="text-xl font-bold text-blue-800">MELEON</span>
           </router-link>
           <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
-            <router-link to="/" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Home</router-link>
-            <router-link to="/shop" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Shop</router-link>
-            <router-link to="/collections" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Collections</router-link>
-            <router-link to="/about" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">About</router-link>
+            <router-link
+              to="/"
+              :class="[
+                'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
+                isActive('/')
+                  ? 'border-blue-500 text-gray-900'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              ]"
+              >Home</router-link>
+            <router-link
+              to="/shop"
+              :class="[
+                'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
+                isActive('/shop')
+                  ? 'border-blue-500 text-gray-900'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              ]"
+              >Shop</router-link>
+            <router-link
+              to="/collections"
+              :class="[
+                'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
+                isActive('/collections')
+                  ? 'border-blue-500 text-gray-900'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              ]"
+              >Collections</router-link>
+            <router-link
+              to="/about"
+              :class="[
+                'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
+                isActive('/about')
+                  ? 'border-blue-500 text-gray-900'
+                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+              ]"
+              >About</router-link>
           </div>
         </div>
         <div class="hidden sm:ml-6 sm:flex sm:items-center">
@@ -37,10 +69,46 @@
     </div>
     <div v-if="mobileMenuOpen" class="sm:hidden">
       <div class="pt-2 pb-3 space-y-1">
-        <router-link @click="closeMobileMenu" to="/" class="block pl-3 pr-4 py-2 border-l-4 border-blue-500 text-base font-medium text-blue-700">Home</router-link>
-        <router-link @click="closeMobileMenu" to="/shop" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Shop</router-link>
-        <router-link @click="closeMobileMenu" to="/collections" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">Collections</router-link>
-        <router-link @click="closeMobileMenu" to="/about" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800">About</router-link>
+        <router-link
+          @click="closeMobileMenu"
+          to="/"
+          :class="[
+            'block pl-3 pr-4 py-2 border-l-4 text-base font-medium',
+            isActive('/')
+              ? 'border-blue-500 text-gray-900'
+              : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:bg-gray-50'
+          ]"
+          >Home</router-link>
+        <router-link
+          @click="closeMobileMenu"
+          to="/shop"
+          :class="[
+            'block pl-3 pr-4 py-2 border-l-4 text-base font-medium',
+            isActive('/shop')
+              ? 'border-blue-500 text-gray-900'
+              : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:bg-gray-50'
+          ]"
+          >Shop</router-link>
+        <router-link
+          @click="closeMobileMenu"
+          to="/collections"
+          :class="[
+            'block pl-3 pr-4 py-2 border-l-4 text-base font-medium',
+            isActive('/collections')
+              ? 'border-blue-500 text-gray-900'
+              : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:bg-gray-50'
+          ]"
+          >Collections</router-link>
+        <router-link
+          @click="closeMobileMenu"
+          to="/about"
+          :class="[
+            'block pl-3 pr-4 py-2 border-l-4 text-base font-medium',
+            isActive('/about')
+              ? 'border-blue-500 text-gray-900'
+              : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:bg-gray-50'
+          ]"
+          >About</router-link>
       </div>
     </div>
   </nav>
@@ -48,12 +116,14 @@
 
 <script>
 import { ref, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'AppHeader',
   setup() {
     const cartStore = useCartStore()
+    const route = useRoute()
     const mobileMenuOpen = ref(false)
 
     const toggleMobileMenu = () => {
@@ -66,6 +136,8 @@ export default {
 
     const cartItemCount = computed(() => cartStore.items.length)
 
+    const isActive = (path) => route.path === path
+
     onMounted(() => {
       if (window.feather) {
         window.feather.replace()
@@ -76,7 +148,8 @@ export default {
       mobileMenuOpen,
       toggleMobileMenu,
       closeMobileMenu,
-      cartItemCount
+      cartItemCount,
+      isActive
     }
   }
 }
