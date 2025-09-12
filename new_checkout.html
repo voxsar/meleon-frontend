@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Meleon</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              casablanca: '#fbbe46',
+              jaffa: '#f18e37',
+              'burnt-umber': '#8a2830',
+              aubergine: '#380917',
+              jaffa: '#ee6d3f',
+              mojo: '#c0453b',
+              tuscany: '#c96336',
+              parchment: '#f3e7da',
+              thatch: '#b79da1',
+              'coral-tree': '#a4716e',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <style>
+      .checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      @media (min-width: 1024px) {
+        .checkout-grid {
+          grid-template-columns: 2fr 1fr;
+        }
+      }
+      .payment-method {
+        transition: all 0.3s ease;
+      }
+      .payment-method.selected {
+        border-color: #8a2830;
+        background-color: rgba(138,40,48,0.05);
+      }
+    </style>
+</head>
+<body class="bg-parchment font-sans">
+  <div id="app">
+    <!-- Navigation (same as index.html) -->
+    <nav class="bg-aubergine text-parchment py-4 px-6 shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <a href="index.html" class="text-2xl font-bold">MELEON</a>
+        </div>
+        
+        <div class="flex items-center space-x-6">
+          <button class="relative" @click="toggleCart">
+            <i data-feather="shopping-cag"></i>
+            <span v-if="cartItems.length > 0" class="absolute -top-2 -right-2 bg-jaffa text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+              {{ cartItems.length }}
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Checkout Progress -->
+    <div class="bg-white py-4 shadow-sm">
+      <div class="container mx-auto px-6">
+        <div class="flex justify-center">
+          <div class="flex items-center">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-jaffa text-white flex items-center justify-center font-bold">1</div>
+              <span class="text-xs mt-1 text-jaffa font-medium">Shipping</span>
+            </div>
+            <div class="w-16 md:w-24 h-1 bg-jaffa mx-2"></div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border-2 border-jaffa text-jaffa flex items-center justify-center font-bold">2</div>
+              <span class="text-xs mt-1 text-thatch">Payment</span>
+            </div>
+            <div class="w-16 md:w-24 h-1 bg-thatch mx-2"></div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border-2 border-thatch text-thatch flex items-center justify-center font-bold">3</div>
+              <span class="text-xs mt-1 text-thatch">Confirmation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Section -->
+    <section class="py-12 px-6">
+      <div class="container mx-auto">
+        <h1 class="text-3xl font-bold text-aubergine mb-8">Checkout</h1>
+        
+        <div class="checkout-grid">
+          <!-- Left Column - Shipping & Payment -->
+          <div>
+            <!-- Shipping Information -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+              <h2 class="text-xl font-bold text-aubergine mb-6 flex items-center">
+                <i data-feather="truck" class="mr-2"></i>
+                Shipping Information
+              </h2>
+              
+              <form @submit.prevent="validateShipping">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label for="firstName" class="block text-thatch text-sm mb-1">First Name *</label>
+                    <input 
+                      type="text" 
+                      id="firstName" 
+                      v-model="shipping.firstName" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                  </div>
+                  <div>
+                    <label for="lastName" class="block text-thatch text-sm mb-1">Last Name *</label>
+                    <input 
+                      type="text" 
+                      id="lastName" 
+                      v-model="shipping.lastName" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                  </div>
+                </div>
+                
+                <div class="mb-4">
+                  <label for="email" class="block text-thatch text-sm mb-1">Email *</label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    v-model="shipping.email" 
+                    class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                    required
+                  >
+                </div>
+                
+                <div class="mb-4">
+                  <label for="phone" class="block text-thatch text-sm mb-1">Phone *</label>
+                  <input 
+                    type="tel" 
+                    id="phone" 
+                    v-model="shipping.phone" 
+                    class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                    required
+                  >
+                </div>
+                
+                <div class="mb-4">
+                  <label for="address" class="block text-thatch text-sm mb-1">Address *</label>
+                  <input 
+                    type="text" 
+                    id="address" 
+                    v-model="shipping.address" 
+                    class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                    required
+                  >
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                  <div>
+                    <label for="city" class="block text-thatch text-sm mb-1">City *</label>
+                    <input 
+                      type="text" 
+                      id="city" 
+                      v-model="shipping.city" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                  </div>
+                  <div>
+                    <label for="district" class="block text-thatch text-sm mb-1">District *</label>
+                    <select 
+                      id="district" 
+                      v-model="shipping.district" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                      <option value="">Select District</option>
+                      <option v-for="district in districts" :key="district" :value="district">{{ district }}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="postalCode" class="block text-thatch text-sm mb-1">Postal Code *</label>
+                    <input 
+                      type="text" 
+                      id="postalCode" 
+                      v-model="shipping.postalCode" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                  </div>
+                </div>
+                
+                <div class="mb-4">
+                  <label for="notes" class="block text-thatch text-sm mb-1">Delivery Notes (Optional)</label>
+                  <textarea 
+                    id="notes" 
+                    v-model="shipping.notes" 
+                    rows="3" 
+                    class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                  ></textarea>
+                </div>
+                
+                <div class="flex justify-end">
+                  <button 
+                    type="submit" 
+                    class="bg-jaffa hover:bg-tuscany text-white font-bold py-3 px-8 rounded-full transition"
+                  >
+                    Continue to Payment
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Payment Method (hidden until shipping is completed) -->
+            <div v-if="showPayment" class="bg-white rounded-lg shadow-md p-6">
+              <h2 class="text-xl font-bold text-aubergine mb-6 flex items-center">
+                <i data-feather="credit-card" class="mr-2"></i>
+                Payment Method
+              </h2>
+              
+              <div class="space-y-4 mb-6">
+                <div 
+                  v-for="method in paymentMethods" 
+                  :key="method.id"
+                  @click="selectedPayment = method.id"
+                  class="payment-method border-2 rounded-lg p-4 cursor-pointer"
+                  :class="{'selected': selectedPayment === method.id}"
+                >
+                  <div class="flex items-center">
+                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center mr-3">
+                      <div v-if="selectedPayment === method.id" class="w-3 h-3 rounded-full bg-jaffa"></div>
+                    </div>
+                    <div class="flex-grow">
+                      <h3 class="font-bold text-aubergine">{{ method.name }}</h3>
+                      <p class="text-sm text-thatch">{{ method.description }}</p>
+                    </div>
+                    <div>
+                      <i :data-feather="method.icon"></i>
+                    </div>
+                  </div>
+                  
+                  <!-- Payment Specific Fields -->
+                  <div v-if="selectedPayment === method.id" class="mt-4 pl-9">
+                    <div v-if="method.id === 'bank'">
+                      <p class="text-thatch text-sm mb-2">Please transfer the total amount to:</p>
+                      <div class="bg-parchment p-3 rounded mb-3">
+                        <p class="font-bold">Bank: Commercial Bank</p>
+                        <p>Account Name: Meleon Accessories</p>
+                        <p>Account Number: 1234567890</p>
+                        <p>Branch: Colombo 03</p>
+                        <p class="font-bold mt-2">Reference: MELEON-{{ orderId }}</p>
+                      </div>
+                      <div class="mb-3">
+                        <label class="block text-thatch text-sm mb-1">Upload Payment Receipt (Optional)</label>
+                        <input type="file" class="w-full text-thatch text-sm">
+                      </div>
+                    </div>
+                    
+                    <div v-if="method.id === 'qr'">
+                      <p class="text-thatch text-sm mb-2">Scan this QR code to make payment:</p>
+                      <div class="flex flex-col items-center">
+                        <img src="http://static.photos/black/200x200/99" alt="LANKAQR Code" class="w-48 h-48 mb-3 border border-thatch p-2">
+                        <p class="text-thatch text-sm">Or use this link: <a href="#" class="text-jaffa">pay.lankaqr.com/meleon-{{ orderId }}</a></p>
+                      </div>
+                    </div>
+                    
+                    <div v-if="method.id === 'cod'">
+                      <p class="text-thatch text-sm mb-2">Pay cash when your order is delivered.</p>
+                      <div class="bg-parchment p-3 rounded">
+                        <p class="font-bold">Note:</p>
+                        <p class="text-thatch text-sm">A delivery charge of LKR 250 will be added to your order total.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="border-t border-parchment pt-4 mb-6">
+                <h3 class="font-bold text-aubergine mb-4">Billing Address</h3>
+                <div class="flex items-start">
+                  <input 
+                    type="checkbox" 
+                    id="sameAsShipping" 
+                    v-model="sameAsBilling" 
+                    class="mt-1 mr-2"
+                  >
+                  <label for="sameAsShipping" class="text-thatch">Same as shipping address</label>
+                </div>
+                
+                <div v-if="!sameAsBilling" class="mt-4">
+                  <div class="mb-4">
+                    <label for="billingAddress" class="block text-thatch text-sm mb-1">Address *</label>
+                    <input 
+                      type="text" 
+                      id="billingAddress" 
+                      v-model="billing.address" 
+                      class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                      required
+                    >
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                      <label for="billingCity" class="block text-thatch text-sm mb-1">City *</label>
+                      <input 
+                        type="text" 
+                        id="billingCity" 
+                        v-model="billing.city" 
+                        class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                        required
+                      >
+                    </div>
+                    <div>
+                      <label for="billingDistrict" class="block text-thatch text-sm mb-1">District *</label>
+                      <select 
+                        id="billingDistrict" 
+                        v-model="billing.district" 
+                        class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                        required
+                      >
+                        <option value="">Select District</option>
+                        <option v-for="district in districts" :key="district" :value="district">{{ district }}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="billingPostalCode" class="block text-thatch text-sm mb-1">Postal Code *</label>
+                      <input 
+                        type="text" 
+                        id="billingPostalCode" 
+                        v-model="billing.postalCode" 
+                        class="w-full border border-thatch rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                        required
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex justify-between items-center">
+                <button 
+                  @click="showPayment = false"
+                  class="border-2 border-aubergine text-aubergine hover:bg-aubergine hover:text-white font-bold py-2 px-6 rounded-full transition"
+                >
+                  Back
+                </button>
+                <button 
+                  @click="placeOrder"
+                  class="bg-jaffa hover:bg-tuscany text-white font-bold py-3 px-8 rounded-full transition"
+                >
+                  Place Order
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column - Order Summary -->
+          <div>
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-4">
+              <h2 class="text-xl font-bold text-aubergine mb-6">Order Summary</h2>
+              
+              <div class="border-b border-parchment pb-4 mb-4">
+                <div v-for="item in cartItems" :key="item.id" class="flex items-center py-2">
+                  <img :src="item.image" :alt="item.name" class="w-16 h-16 object-cover rounded">
+                  <div class="ml-3 flex-grow">
+                    <h3 class="font-medium text-aubergine">{{ item.name }}</h3>
+                    <p class="text-sm text-thatch">Qty: {{ item.quantity }}</p>
+                  </div>
+                  <div class="text-jaffa font-bold">LKR {{ (item.price * item.quantity).toFixed(2) }}</div>
+                </div>
+              </div>
+              
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between">
+                  <span class="text-thatch">Subtotal</span>
+                  <span class="text-aubergine">LKR {{ cartTotal.toFixed(2) }}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-thatch">Shipping</span>
+                  <span class="text-aubergine" v-if="selectedPayment === 'cod'">LKR 250.00</span>
+                  <span class="text-aubergine" v-else>Free</span>
+                </div>
+                <div v-if="couponApplied" class="flex justify-between">
+                  <span class="text-thatch">Discount ({{ couponCode }})</span>
+                  <span class="text-green-600">-LKR {{ discountAmount.toFixed(2) }}</span>
+                </div>
+              </div>
+              
+              <div class="border-t border-parchment pt-4 mb-4">
+                <div class="flex justify-between font-bold text-lg text-aubergine">
+                  <span>Total</span>
+                  <span>LKR {{ orderTotal.toFixed(2) }}</span>
+                </div>
+              </div>
+              
+              <div v-if="!couponApplied" class="mb-4">
+                <div class="flex">
+                  <input 
+                    type="text" 
+                    v-model="couponCode" 
+                    placeholder="Coupon Code" 
+                    class="flex-grow border border-thatch rounded-l px-3 py-2 focus:outline-none focus:ring-1 focus:ring-jaffa"
+                  >
+                  <button 
+                    @click="applyCoupon"
+                    class="bg-aubergine hover:bg-burnt-umber text-white px-4 rounded-r transition"
+                  >
+                    Apply
+                  </button>
+                </div>
+              </div>
+              
+              <div v-if="couponApplied" class="bg-parchment p-3 rounded text-sm text-thatch mb-4">
+                <div class="flex justify-between items-center">
+                  <span>Coupon {{ couponCode }} applied</span>
+                  <button @click="removeCoupon" class="text-mojo hover:text-jaffa">
+                    <i data-feather="x"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+</body>
+</html>
