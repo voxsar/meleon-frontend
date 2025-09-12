@@ -16,7 +16,7 @@
           <router-link 
             class="product-image have-additional"
             :title="product.title"
-            :to="`/product/${product.id}`"
+            :to="`/product/${product.handle}`"
           >
             <span class="img-main">
               <img 
@@ -33,7 +33,7 @@
             <div class="item-title">
               <router-link 
                 :title="product.title"
-                :to="`/product/${product.id}`"
+                :to="`/product/${product.handle}`"
               >
                 {{ product.title }}
               </router-link>
@@ -94,7 +94,7 @@
                 <div class="quickview-wrap">
                   <router-link 
                     class="sns-btn-quickview qv_btn"
-                    :to="`/product/${product.id}`"
+                    :to="`/product/${product.handle}`"
                     title="Quick View"
                   >
                     <i class="fa fa-eye"></i>

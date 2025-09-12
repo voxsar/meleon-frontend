@@ -282,7 +282,7 @@ export default {
     ProductCard
   },
   props: {
-    id: {
+    handle: {
       type: String,
       required: true
     }
@@ -316,10 +316,10 @@ export default {
       return price ? price.toFixed(2) : '0.00'
     }
 
-    const fetchProduct = async (productId) => {
+    const fetchProduct = async (productHandle) => {
       try {
         loading.value = true
-        const fetchedProduct = await medusaService.getProduct(productId)
+        const fetchedProduct = await medusaService.getProduct(productHandle)
         
         if (fetchedProduct) {
           product.value = fetchedProduct
@@ -408,16 +408,16 @@ export default {
     }
 
     // Watch for route changes
-    watch(() => route.params.id, (newId) => {
-      if (newId) {
-        fetchProduct(newId)
+    watch(() => route.params.handle, (newHandle) => {
+      if (newHandle) {
+        fetchProduct(newHandle)
       }
     })
 
     onMounted(() => {
-      const productId = props.id || route.params.id
-      if (productId) {
-        fetchProduct(productId)
+      const productHandle = props.handle || route.params.handle
+      if (productHandle) {
+        fetchProduct(productHandle)
       }
     })
 

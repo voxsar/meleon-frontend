@@ -124,7 +124,7 @@
                     class="product-item-list row mb-3 p-3 border rounded"
                   >
                     <div class="col-md-3">
-                      <router-link :to="`/product/${product.id}`">
+                      <router-link :to="`/product/${product.handle}`">
                         <img 
                           :src="product.thumbnail || '/images/products/placeholder.jpg'" 
                           :alt="product.title"
@@ -134,7 +134,7 @@
                     </div>
                     <div class="col-md-6">
                       <h5>
-                        <router-link :to="`/product/${product.id}`">
+                        <router-link :to="`/product/${product.handle}`">
                           {{ product.title }}
                         </router-link>
                       </h5>

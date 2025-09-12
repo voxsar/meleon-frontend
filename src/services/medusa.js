@@ -24,9 +24,9 @@ export const medusaService = {
     }
   },
 
-  getProduct: async (id) => {
+  getProduct: async (idOrHandle) => {
     try {
-      const response = await medusa.product.retrieve(id)
+      const response = await medusa.product.retrieve(idOrHandle)
       return response.product
     } catch (error) {
       console.error('Error fetching product:', error)
