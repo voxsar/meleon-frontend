@@ -6,12 +6,12 @@
         <div class="sns_module">
           <div class="header-setting">
             <div class="module-setting">
-              <div class="mysetting language-switcher">
-                <div class="tongle">
+              <div class="mysetting language-switcher" @mouseleave="showLanguage = false">
+                <div class="tongle" @click="showLanguage = !showLanguage">
                   <img alt="" src="/images/flag/english.png">
                   <span>English</span>
                 </div>
-                <div class="content">
+                <div class="content" v-if="showLanguage">
                   <div class="language-switcher">
                     <ul id="select-language">
                       <li>
@@ -37,11 +37,11 @@
                 </div>
               </div>
 
-              <div class="mysetting currency-switcher">
-                <div class="tongle">
+              <div class="mysetting currency-switcher" @mouseleave="showCurrency = false">
+                <div class="tongle" @click="showCurrency = !showCurrency">
                   <span class="gfont"> USD </span>
                 </div>
-                <div class="content">
+                <div class="content" v-if="showCurrency">
                   <ul id="select-currency">
                     <li>
                       <a href="#"> EUR </a>
@@ -55,13 +55,13 @@
             </div>
           </div>
           <div class="header-account">
-            <div class="myaccount">
-              <div class="tongle">
+            <div class="myaccount" @mouseleave="showAccount = false">
+              <div class="tongle" @click="showAccount = !showAccount">
                 <i class="fa fa-user"></i>
                 <span>My account</span>
                 <i class="fa fa-angle-down"></i>
               </div>
-              <div class="customer-ct content">
+              <div class="customer-ct content" v-if="showAccount">
                 <ul class="links">
                   <li class="first">
                     <a class="top-link-myaccount" title="My Account" href="#">My Account</a>
@@ -182,15 +182,22 @@
 </template>
 
 <script>
+import { ref } from 'vue'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'AppHeader',
   setup() {
     const cartStore = useCartStore()
-    
+    const showLanguage = ref(false)
+    const showCurrency = ref(false)
+    const showAccount = ref(false)
+
     return {
-      cartStore
+      cartStore,
+      showLanguage,
+      showCurrency,
+      showAccount
     }
   }
 }
