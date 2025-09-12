@@ -1,11 +1,10 @@
 <template>
-  <DefaultLayout>
-    <!-- CONTENT -->
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div id="sns_mainmidle">
+  <!-- CONTENT -->
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div id="sns_mainmidle">
               <div id="sns_producttaps1" class="sns_producttaps_wraps">
                 <h3 class="precar">FEATURED PRODUCTS</h3>
                 
@@ -119,19 +118,17 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, onMounted, computed } from 'vue'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { medusaService } from '@/services/medusa'
 
 export default {
   name: 'Home',
   components: {
-    DefaultLayout,
     ProductCard
   },
   setup() {

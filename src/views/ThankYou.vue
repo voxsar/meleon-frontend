@@ -1,13 +1,12 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div class="thank-you-page">
-              <div class="row justify-content-center">
-                <div class="col-lg-8">
-                  <div class="thank-you-content text-center">
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div class="thank-you-page">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="thank-you-content text-center">
                     <!-- Success Icon -->
                     <div class="success-icon mb-4">
                       <i class="fa fa-check-circle fa-5x text-success"></i>
@@ -152,19 +151,17 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, onMounted } from 'vue'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { medusaService } from '@/services/medusa'
 
 export default {
   name: 'ThankYou',
   components: {
-    DefaultLayout,
     ProductCard
   },
   setup() {

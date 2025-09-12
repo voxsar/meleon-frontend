@@ -1,10 +1,9 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div class="checkout-page">
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div class="checkout-page">
               <h2 class="page-title mb-4">Checkout</h2>
 
               <div v-if="cartStore.items.length === 0" class="empty-cart text-center py-5">
@@ -436,20 +435,16 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import { useCartStore } from '@/stores/cart'
 
 export default {
   name: 'Checkout',
-  components: {
-    DefaultLayout
-  },
   setup() {
     const router = useRouter()
     const cartStore = useCartStore()

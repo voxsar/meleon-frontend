@@ -1,10 +1,9 @@
 <template>
-  <DefaultLayout>
-    <div id="sns_content" class="wrap layout-m">
-      <div class="container">
-        <div class="row">
-          <div id="sns_main" class="col-md-12 col-main">
-            <div id="sns_mainmidle">
+  <div id="sns_content" class="wrap layout-m">
+    <div class="container">
+      <div class="row">
+        <div id="sns_main" class="col-md-12 col-main">
+          <div id="sns_mainmidle">
               <!-- Collections Header -->
               <div class="collections-header text-center mb-5">
                 <h2 class="page-title">Collections</h2>
@@ -118,20 +117,18 @@
         </div>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <script>
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import DefaultLayout from '@/components/DefaultLayout.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { medusaService } from '@/services/medusa'
 
 export default {
   name: 'Collections',
   components: {
-    DefaultLayout,
     ProductCard
   },
   props: {
