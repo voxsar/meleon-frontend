@@ -250,21 +250,22 @@ All API calls now include the required `x-publishable-api-key` header:
 
 ```
 /
-├── index.html              # Homepage
-├── listing-grid.html       # Product grid view
-├── listing-list.html       # Product list view
-├── detail.html            # Product detail page
-├── shoppingcart.html      # Shopping cart page
+├── index.html             # Vite entry point
 ├── medusa-config.html     # Configuration page
-├── js/
-│   ├── medusa-integration.js  # Main Medusa API integration
-│   ├── custom.js              # Custom functionality
+├── src/
+│   ├── main.js
+│   ├── App.vue
+│   ├── router/
+│   ├── components/
+│   ├── views/
+│   │   ├── Home.vue
+│   │   ├── Shop.vue
+│   │   ├── ProductDetail.vue
+│   │   ├── Cart.vue
+│   │   ├── Checkout.vue
+│   │   └── ThankYou.vue
 │   └── ...
-├── css/
-│   ├── style.css             # Main styles
-│   └── ...
-└── images/
-    └── ...
+└── vite.config.js
 ```
 
 ## 🔗 API Endpoints Used
@@ -294,15 +295,15 @@ The `MEDUSA_CONFIG` object supports:
 
 ## 📱 Usage
 
-1. **Homepage** (`index.html`): Displays featured products and categories
-2. **Product Listing** (`listing-grid.html`): Browse products with category filtering
-3. **Product Detail** (`detail.html`): View product details with `?id=product_id`
-4. **Shopping Cart** (`shoppingcart.html`): Manage cart items and proceed to checkout
+1. **Homepage** (`/`): Displays featured products and categories
+2. **Product Listing** (`/shop`): Browse products with category filtering
+3. **Product Detail** (`/product/:id`): View product details
+4. **Shopping Cart** (`/cart`): Manage cart items and proceed to checkout
 
 ## 🔍 URL Parameters
 
-- `listing-grid.html?category=cat_123` - Filter by category
-- `detail.html?id=prod_123` - View specific product
+- `/shop?category=cat_123` - Filter by category
+- `/product/:id` - View specific product
 
 ## 💾 Local Storage
 
