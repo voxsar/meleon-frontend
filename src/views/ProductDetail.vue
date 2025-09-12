@@ -11,7 +11,7 @@
               <p>Loading product details...</p>
             </div>
 
-            <div v-else-if="product" class="product-detail">
+            <div v-else-if="product" class="product-view sns-product-detail">
               <!-- Breadcrumb -->
               <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb">
@@ -25,29 +25,29 @@
                 </ol>
               </nav>
 
-              <div class="row">
-                <!-- Product Images -->
-                <div class="col-md-6">
-                  <div class="product-images">
-                    <div class="main-image mb-3">
-                      <img 
-                        :src="selectedImage || product.thumbnail || '/images/products/placeholder.jpg'" 
+              <div class="product-essential clearfix">
+                <div class="row row-img">
+                  <!-- Product Images -->
+                  <div class="product-img-box col-md-4 col-sm-5">
+                    <div class="detail-img">
+                      <img
+                        :src="selectedImage || product.thumbnail || '/images/products/placeholder.jpg'"
                         :alt="product.title"
-                        class="img-fluid main-product-image"
+                        class="img-fluid"
                         @error="handleImageError"
                       >
                     </div>
-                    <div class="image-thumbnails" v-if="product.images && product.images.length > 1">
+                    <div class="small-img" v-if="product.images && product.images.length > 1">
                       <div class="row">
-                        <div 
-                          v-for="(image, index) in product.images" 
+                        <div
+                          v-for="(image, index) in product.images"
                           :key="index"
                           class="col-3 mb-2"
                         >
-                          <img 
-                            :src="image.url" 
+                          <img
+                            :src="image.url"
                             :alt="`${product.title} ${index + 1}`"
-                            class="img-fluid thumbnail-image"
+                            class="img-fluid"
                             :class="{ active: selectedImage === image.url }"
                             @click="selectedImage = image.url"
                             @error="handleImageError"
@@ -56,111 +56,102 @@
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <!-- Product Info -->
-                <div class="col-md-6">
-                  <div class="product-info">
-                    <h1 class="product-title">{{ product.title }}</h1>
-                    
-                    <div class="product-price mb-3">
-                      <span class="current-price">${{ formatPrice(currentPrice) }}</span>
-                      <span 
-                        v-if="originalPrice && originalPrice !== currentPrice" 
-                        class="original-price"
-                      >
-                        ${{ formatPrice(originalPrice) }}
-                      </span>
-                    </div>
+                  <!-- Product Info -->
+                  <div id="product_shop" class="product-shop col-md-8 col-sm-7">
+                    <div class="item-inner product_list_style">
+                      <div class="item-info">
+                        <div class="item-title">
+                          <h1>{{ product.title }}</h1>
+                        </div>
+                        <div class="item-price">
+                          <div class="price-box">
+                            <span class="regular-price">
+                              <span class="price">${{ formatPrice(currentPrice) }}</span>
+                            </span>
+                            <span
+                              v-if="originalPrice && originalPrice !== currentPrice"
+                              class="old-price"
+                            >
+                              <span class="price">${{ formatPrice(originalPrice) }}</span>
+                            </span>
+                          </div>
+                        </div>
 
-                    <div class="product-description mb-4">
-                      <p>{{ product.description || 'No description available for this product.' }}</p>
-                    </div>
+                        <div class="desc std mb-4">
+                          <p>{{ product.description || 'No description available for this product.' }}</p>
+                        </div>
 
-                    <!-- Variant Selection -->
-                    <div v-if="product.variants && product.variants.length > 1" class="variants mb-4">
-                      <h6>Options:</h6>
-                      <div class="variant-options">
-                        <button 
-                          v-for="variant in product.variants" 
-                          :key="variant.id"
-                          class="btn btn-outline-secondary me-2 mb-2"
-                          :class="{ active: selectedVariant?.id === variant.id }"
-                          @click="selectVariant(variant)"
-                        >
-                          {{ variant.title }}
-                        </button>
-                      </div>
-                    </div>
+                        <!-- Variant Selection -->
+                        <div v-if="product.variants && product.variants.length > 1" class="variants mb-4">
+                          <p class="mg-size">Options</p>
+                          <div class="variant-options">
+                            <button
+                              v-for="variant in product.variants"
+                              :key="variant.id"
+                              class="btn btn-outline-secondary me-2 mb-2"
+                              :class="{ active: selectedVariant?.id === variant.id }"
+                              @click="selectVariant(variant)"
+                            >
+                              {{ variant.title }}
+                            </button>
+                          </div>
+                        </div>
 
-                    <!-- Quantity Selector -->
-                    <div class="quantity-selector mb-4">
-                      <label for="quantity" class="form-label">Quantity:</label>
-                      <div class="input-group" style="width: 150px;">
-                        <button 
-                          class="btn btn-outline-secondary" 
-                          type="button" 
-                          @click="decrementQuantity"
-                        >
-                          -
-                        </button>
-                        <input 
-                          id="quantity"
-                          type="number" 
-                          class="form-control text-center" 
-                          v-model.number="quantity"
-                          min="1"
-                          :max="selectedVariant?.inventory_quantity || 99"
-                        >
-                        <button 
-                          class="btn btn-outline-secondary" 
-                          type="button" 
-                          @click="incrementQuantity"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
+                        <!-- Quantity Selector -->
+                        <div class="actions mb-4">
+                          <label class="gfont" for="qty">Qty :</label>
+                          <div class="qty-container">
+                            <button class="qty-decrease" type="button" @click="decrementQuantity"></button>
+                            <input
+                              id="qty"
+                              class="input-text qty"
+                              type="text"
+                              v-model.number="quantity"
+                              min="1"
+                              :max="selectedVariant?.inventory_quantity || 99"
+                            >
+                            <button class="qty-increase" type="button" @click="incrementQuantity"></button>
+                          </div>
 
-                    <!-- Add to Cart -->
-                    <div class="action-buttons mb-4">
-                      <button 
-                        class="btn btn-primary btn-lg me-3"
-                        @click="addToCart"
-                        :disabled="!selectedVariant || quantity <= 0"
-                      >
-                        <i class="fa fa-shopping-cart"></i>
-                        Add to Cart
-                      </button>
-                      <button 
-                        class="btn btn-outline-secondary"
-                        @click="addToWishlist"
-                      >
-                        <i class="fa fa-heart"></i>
-                        Add to Wishlist
-                      </button>
-                    </div>
+                          <button
+                            class="btn-cart"
+                            title="Add to Cart"
+                            @click="addToCart"
+                            :disabled="!selectedVariant || quantity <= 0"
+                          >
+                            Add to Cart
+                          </button>
 
-                    <!-- Product Meta -->
-                    <div class="product-meta">
-                      <div class="meta-item" v-if="product.collection">
-                        <strong>Collection:</strong> 
-                        <router-link :to="`/collections/${product.collection.id}`">
-                          {{ product.collection.title }}
-                        </router-link>
-                      </div>
-                      <div class="meta-item" v-if="product.tags && product.tags.length > 0">
-                        <strong>Tags:</strong>
-                        <span 
-                          v-for="tag in product.tags" 
-                          :key="tag.id"
-                          class="badge bg-secondary me-1"
-                        >
-                          {{ tag.value }}
-                        </span>
-                      </div>
-                      <div class="meta-item">
-                        <strong>SKU:</strong> {{ selectedVariant?.sku || 'N/A' }}
+                          <ul class="add-to-links">
+                            <li>
+                              <a class="link-wishlist" href="#" title="Add to Wishlist" @click.prevent="addToWishlist"></a>
+                            </li>
+                          </ul>
+                        </div>
+
+                        <!-- Product Meta -->
+                        <div class="product-meta">
+                          <div class="meta-item" v-if="product.collection">
+                            <strong>Collection:</strong>
+                            <router-link :to="`/collections/${product.collection.id}`">
+                              {{ product.collection.title }}
+                            </router-link>
+                          </div>
+                          <div class="meta-item" v-if="product.tags && product.tags.length > 0">
+                            <strong>Tags:</strong>
+                            <span
+                              v-for="tag in product.tags"
+                              :key="tag.id"
+                              class="badge bg-secondary me-1"
+                            >
+                              {{ tag.value }}
+                            </span>
+                          </div>
+                          <div class="meta-item">
+                            <strong>SKU:</strong> {{ selectedVariant?.sku || 'N/A' }}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -452,156 +443,8 @@ export default {
 </script>
 
 <style scoped>
-.product-detail {
-  padding: 20px 0;
-}
-
-.main-product-image {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.thumbnail-image {
-  width: 100%;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 5px;
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.3s ease;
-}
-
-.thumbnail-image:hover,
-.thumbnail-image.active {
-  opacity: 1;
-  border: 2px solid #007bff;
-}
-
-.product-title {
-  font-size: 28px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 15px;
-}
-
-.current-price {
-  font-size: 24px;
-  font-weight: bold;
-  color: #e74c3c;
-}
-
-.original-price {
-  font-size: 18px;
-  color: #999;
-  text-decoration: line-through;
-  margin-left: 10px;
-}
-
-.product-description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #666;
-}
-
-.variant-options .btn.active {
-  background-color: #007bff;
-  color: white;
-  border-color: #007bff;
-}
-
-.quantity-selector .input-group {
-  max-width: 150px;
-}
-
-.action-buttons .btn {
-  padding: 12px 24px;
-  font-weight: 500;
-}
-
-.product-meta .meta-item {
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.product-meta strong {
-  color: #333;
-  margin-right: 8px;
-}
-
-.product-tabs .nav-tabs {
-  border-bottom: 2px solid #007bff;
-}
-
-.product-tabs .nav-link {
-  color: #666;
-  font-weight: 500;
-  border: none;
-  padding: 15px 20px;
-}
-
-.product-tabs .nav-link.active {
-  color: #007bff;
-  background: none;
-  border-bottom: 2px solid #007bff;
-}
-
-.tab-content-inner {
-  background: #f8f9fa;
-  border-radius: 0 0 10px 10px;
-}
-
-.section-title {
-  font-size: 24px;
-  font-weight: bold;
-  color: #333;
-  text-align: center;
-  position: relative;
-}
-
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  background: #007bff;
-}
-
-.breadcrumb {
-  background: transparent;
-  padding: 0;
-}
-
-.breadcrumb-item a {
-  color: #007bff;
-  text-decoration: none;
-}
-
-.breadcrumb-item a:hover {
-  text-decoration: underline;
-}
-
 .spinner-border {
   width: 3rem;
   height: 3rem;
-}
-
-@media (max-width: 768px) {
-  .main-product-image {
-    height: 300px;
-  }
-  
-  .product-title {
-    font-size: 24px;
-  }
-  
-  .current-price {
-    font-size: 20px;
-  }
 }
 </style>
