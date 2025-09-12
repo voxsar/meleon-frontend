@@ -30,7 +30,7 @@ const routes = [
     props: true
   },
   {
-    path: '/product/:id',
+    path: '/product/:handle',
     name: 'ProductDetail',
     component: ProductDetail,
     props: true
