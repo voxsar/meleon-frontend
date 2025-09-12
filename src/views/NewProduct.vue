@@ -11,10 +11,10 @@
         </div>
 
         <div class="hidden md:flex space-x-8">
-          <a href="#" class="hover:text-casablanca transition">Shop</a>
-          <a href="#" class="hover:text-casablanca transition">Collections</a>
-          <a href="#" class="hover:text-casablanca transition">About</a>
-          <a href="#" class="hover:text-casablanca transition">Contact</a>
+          <router-link to="/shop" class="hover:text-casablanca transition">Shop</router-link>
+          <router-link to="/collections" class="hover:text-casablanca transition">Collections</router-link>
+          <router-link to="/about" class="hover:text-casablanca transition">About</router-link>
+          <router-link to="/contact" class="hover:text-casablanca transition">Contact</router-link>
         </div>
 
         <div class="flex items-center space-x-6">
