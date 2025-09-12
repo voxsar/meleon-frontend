@@ -254,7 +254,6 @@ All API calls now include the required `x-publishable-api-key` header:
 ├── listing-grid.html       # Product grid view
 ├── listing-list.html       # Product list view
 ├── detail.html            # Product detail page
-├── shoppingcart.html      # Shopping cart page
 ├── medusa-config.html     # Configuration page
 ├── js/
 │   ├── medusa-integration.js  # Main Medusa API integration
@@ -297,7 +296,7 @@ The `MEDUSA_CONFIG` object supports:
 1. **Homepage** (`index.html`): Displays featured products and categories
 2. **Product Listing** (`listing-grid.html`): Browse products with category filtering
 3. **Product Detail** (`detail.html`): View product details with `?id=product_id`
-4. **Shopping Cart** (`shoppingcart.html`): Manage cart items and proceed to checkout
+4. **Shopping Cart** (`src/views/Cart.vue`): Manage cart items and proceed to checkout
 
 ## 🔍 URL Parameters
 
