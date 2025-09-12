@@ -29,13 +29,10 @@
                 <!-- Tab panes -->
                 <div class="tab-content">
                   <div role="tabpanel" class="tab-pane active" id="home">
-                    <div class="products-grid row style_grid" v-if="products.length > 0">
-                      <ProductCard 
-                        v-for="product in featuredProducts" 
-                        :key="product.id" 
-                        :product="product" 
-                      />
-                    </div>
+                    <ProductCarousel
+                      v-if="products.length > 0"
+                      :products="featuredProducts"
+                    />
                     <div v-else-if="loading" class="text-center py-5">
                       <div class="spinner-border" role="status">
                         <span class="sr-only">Loading...</span>
@@ -124,12 +121,15 @@
 <script>
 import { ref, onMounted, computed } from 'vue'
 import ProductCard from '@/components/ProductCard.vue'
+import ProductCarousel from '@/components/ProductCarousel.vue'
 import { medusaService } from '@/services/medusa'
 
 export default {
   name: 'Home',
   components: {
-    ProductCard
+    DefaultLayout,
+    ProductCard,
+    ProductCarousel
   },
   setup() {
     const products = ref([])
